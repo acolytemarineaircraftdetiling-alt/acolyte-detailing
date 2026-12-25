@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Acolyte | Marine & Aircraft Detailing</title>
+    <style>
+        :root {
+            --gold: #fcc419;
+            --dark: #0a0e14;
+            --light-bg: #161b22;
+            --text-light: #f0f6fc;
+            --text-dim: #8b949e;
+            --white: #ffffff;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--dark);
+            color: var(--text-light);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Navigation & Dropdown */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(to bottom, rgba(10,14,20,0.9), transparent);
+        }
+
+        .menu-toggle {
+            background: none;
+            border: none;
+            color: var(--white);
+            cursor: pointer;
+            padding: 0.5rem;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 6px;
+            z-index: 1100;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--white);
+            transition: var(--transition);
+        }
+
+        .dropdown-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100dvh;
+            background: var(--dark);
+            z-index: 1050;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transform: translateX(-100%);
+            transition: transform 0.5s cubic-bezier(0.77,0.2,0.05,1.0);
+            visibility: hidden;
+        }
+
+        .dropdown-menu.active {
+            transform: translateX(0);
+            visibility: visible;
+        }
+
+        .dropdown-menu a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 2rem;
+            margin: 1.5rem 0;
+            font-weight: 300;
+            letter-spacing: 2px;
+            transition: color 0.3s;
+        }
+
+        .dropdown-menu a:hover {
+            color: var(--gold);
+        }
+
+        .logo-text {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-size: 1.2rem;
+            color: var(--gold);
+        }
+
+        /* Views Management */
+        .view {
+            display: none;
+            animation: fadeIn 0.8s ease;
+            min-height: 100dvh;
+            padding-top: 80px;
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero / Sections */
+        .container {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 4rem 1.5rem;
+        }
+
+        h1, h2 {
+            font-weight: 300;
+            letter-spacing: -1px;
+            line-height: 1.2;
+        }
+
+        h1 { font-size: clamp(2.5rem, 10vw, 4.5rem); margin-bottom: 2rem; }
+        h2 { color: var(--gold); margin-top: 3rem; }
+
+        .accent-line {
+            width: 60px;
+            height: 2px;
+            background: var(--gold);
+            margin-bottom: 2rem;
+        }
+
+        .premium-text {
+            font-size: 1.25rem;
+            line-height: 1.8;
+            color: var(--text-dim);
+            margin-bottom: 2rem;
+        }
+
+        .service-block {
+            margin-bottom: 4rem;
+            border-left: 2px solid var(--gold);
+            padding-left: 1.5rem;
+        }
+
+        .service-block h3 {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Shop Styles */
+        .shop-placeholder {
+            text-align: center;
+            padding: 6rem 2rem;
+            border: 1px dashed var(--gold);
+            border-radius: 8px;
+            margin-top: 2rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 1.5rem;
+            text-align: center;
+            border-top: 1px solid #1f2937;
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            letter-spacing: 1px;
+        }
+
+        /* Mobile First Grid */
+        @media (min-width: 768px) {
+            .container { padding: 6rem 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+    <div class="logo-text">Acolyte</div>
+</header>
+
+<nav class="dropdown-menu" id="dropdownMenu">
+    <a href="#" onclick="showView('home')">Home</a>
+    <a href="#" onclick="showView('marine')">Marine</a>
+    <a href="#" onclick="showView('aircraft')">Aircraft</a>
+    <a href="#" onclick="showView('shop')">Shop</a>
+</nav>
+
+<!-- HOME VIEW -->
+<section id="home" class="view active">
+    <div class="container">
+        <div class="accent-line"></div>
+        <h1>Excellence in Motion.</h1>
+        <p class="premium-text">
+            At Acolyte, we believe that your vessel is a direct reflection of your standards. Whether you are navigating the open seas or cruising at thirty thousand feet, looking your best matters. It isn't just about the shine; it's about the discipline of preservation and the pride of ownership.
+        </p>
+        <p class="premium-text">
+            Our mission is simple: to make your boats and planes look perfect. We provide a meticulous level of care that ensures your assets don't just exist—they command attention. We are here to ensure that every surface is flawless, reflecting the excellence you strive for in every other aspect of your life.
+        </p>
+    </div>
+</section>
+
+<!-- MARINE VIEW -->
+<section id="marine" class="view">
+    <div class="container">
+        <div class="accent-line"></div>
+        <h1>Marine</h1>
+        
+        <div class="service-block">
+            <h3>Basic Cleaning</h3>
+            <p class="premium-text">Our entry-level service is anything but basic. We perform a comprehensive wash-down, removing salt, grime, and environmental contaminants from every visible surface, ensuring a fresh and maintained appearance after every excursion.</p>
+        </div>
+
+        <div class="service-block">
+            <h3>Paint Correction</h3>
+            <p class="premium-text">Over time, gelcoats and marine paints lose their depth. Our correction process removes swirl marks, oxidation, and light scratches, leveling the surface to restore the original clarity and vibrancy of your boat's finish.</p>
+        </div>
+
+        <div class="service-block">
+            <h3>Polishing</h3>
+            <p class="premium-text">Following correction, our high-gloss polishing service refines the surface to a mirror-like finish. We utilize premium marine compounds to enhance the slickness and shine, preparing the vessel for long-term protection.</p>
+        </div>
+
+        <div class="service-block">
+            <h3>Ceramic Coating</h3>
+            <p class="premium-text">The ultimate shield against the elements. Our marine-grade ceramic coatings provide a permanent hydrophobic layer that protects against UV rays, saltwater corrosion, and bird droppings, making future maintenance effortless.</p>
+        </div>
+    </div>
+</section>
+
+<!-- AIRCRAFT VIEW -->
+<section id="aircraft" class="view">
+    <div class="container">
+        <div class="accent-line"></div>
+        <h1>Aircraft</h1>
+
+        <div class="service-block">
+            <h3>Interior Detailing</h3>
+            <p class="premium-text">Aviation cabins require specialized care. We meticulously clean and condition leather seating, sanitize flight decks, and polish wood veneers, ensuring a pristine environment for pilots and passengers alike.</p>
+        </div>
+
+        <div class="service-block">
+            <h3>Exterior Detailing</h3>
+            <p class="premium-text">From the nose cone to the vertical stabilizer, we provide specialized dry-wash and soot removal services. We ensure the airframe is free of aerodynamic-robbing contaminants while maintaining a showroom appearance.</p>
+        </div>
+
+        <div class="service-block">
+            <h3>Paint Correction</h3>
+            <p class="premium-text">Aircraft paint is subject to extreme temperature fluctuations and UV exposure. Our correction specialists carefully restore the paint's integrity, removing oxidation and staining to bring back a uniform, deep luster.</p>
+        </div>
+
+        <div class="service-block">
+            <h3>Polishing</h3>
+            <p class="premium-text">We refine aircraft surfaces and brightwork (bright metal) to achieve an exceptional level of gloss. This process not only looks stunning on the ramp but also contributes to the longevity of the exterior finish.</p>
+        </div>
+
+        <div class="service-block">
+            <h3>Ceramic Coating</h3>
+            <p class="premium-text">Engineered for high-altitude performance, our aviation ceramic coatings withstand extreme temperatures and friction. They provide a barrier that prevents soot buildup and environmental damage, keeping your aircraft cleaner for longer.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SHOP VIEW -->
+<section id="shop" class="view">
+    <div class="container">
+        <div class="accent-line"></div>
+        <h1>Acolyte Supply Co.</h1>
+        <div class="shop-placeholder">
+            <h2 style="margin-top:0">Coming Soon</h2>
+            <p class="premium-text">Our signature line of premium chemical cleaning products for Marine and Aviation applications is currently in development. Elevate your own maintenance routine with the same professional-grade formulas we use in the field.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container" style="padding: 2rem 0">
+        <p>ACOLYTE MARINE & AIRCRAFT DETAILING &copy; 2026</p>
+        <p>THE ART OF PRESERVATION</p>
+    </div>
+</footer>
+
+<script>
+    function toggleMenu() {
+        const menu = document.getElementById('dropdownMenu');
+        const isActive = menu.classList.toggle('active');
+        
+        const spans = document.querySelectorAll('.menu-toggle span');
+        if (isActive) {
+            spans[0].style.transform = 'translateY(8px) rotate(45deg)';
+            spans[1].style.opacity = '0';
+            spans[2].style.transform = 'translateY(-8px) rotate(-45deg)';
+        } else {
+            spans[0].style.transform = 'none';
+            spans[1].style.opacity = '1';
+            spans[2].style.transform = 'none';
+        }
+    }
+
+    function showView(viewId) {
+        // Hide all views
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        // Show selected view
+        document.getElementById(viewId).classList.add('active');
+        // Close menu
+        toggleMenu();
+        // Scroll to top
+        window.scrollTo(0, 0);
+    }
+</script>
+
+</body>
+</html>
